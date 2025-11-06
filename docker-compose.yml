@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # Web Dashboard
+  dashboard:
+    build: .
+    container_name: ros-dashboard
+    ports:
+      - "5000:5000"
+    environment:
+      - ROS_LOG_LEVEL=INFO
+    command: python applications/dashboard/app.py
+    restart: unless-stopped
+
+  # Delivery Robot
+  delivery_robot:
+    build: .
+    container_name: ros-delivery-robot
+    environment:
+      - ROS_LOG_LEVEL=INFO
+    command: python applications/delivery_robot/delivery_robot.py
+    restart: unless-stopped
+    depends_on:
+      - dashboard
+
+  # Surveillance Robot
+  surveillance_robot:
+    build: .
+    container_name: ros-surveillance-robot
+    environment:
+      - ROS_LOG_LEVEL=INFO
+    command: python applications/surveillance_robot/surveillance_robot.py
+    restart: unless-stopped
+    depends_on:
+      - dashboard
+
+networks:
+  default:
+    name: ros-network
