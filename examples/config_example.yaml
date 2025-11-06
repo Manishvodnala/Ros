@@ -1,0 +1,79 @@
+# Example ROS Configuration File
+
+# Robot Configuration
+robot:
+  name: "demo_robot"
+  type: "wheeled"
+  wheelbase: 0.3  # meters
+  max_speed: 1.0  # m/s
+
+# Sensor Configuration
+sensors:
+  camera:
+    enabled: true
+    width: 640
+    height: 480
+    fps: 30
+
+  lidar:
+    enabled: true
+    num_points: 360
+    max_range: 10.0
+    scan_rate: 10.0
+
+  imu:
+    enabled: true
+    sample_rate: 100.0
+    has_magnetometer: true
+
+  gps:
+    enabled: false
+    update_rate: 1.0
+
+  ultrasonic:
+    enabled: true
+    sensors:
+      - id: "front"
+        min_range: 0.02
+        max_range: 4.0
+      - id: "left"
+        min_range: 0.02
+        max_range: 2.0
+
+# Actuator Configuration
+actuators:
+  wheels:
+    left:
+      wheel_radius: 0.05
+      max_rpm: 300.0
+    right:
+      wheel_radius: 0.05
+      max_rpm: 300.0
+
+  servos:
+    - id: "camera_pan"
+      min_angle: -90
+      max_angle: 90
+      default_speed: 60.0
+
+# Navigation Configuration
+navigation:
+  path_planner:
+    grid_size: [100, 100]
+    resolution: 0.1
+    algorithm: "astar"
+
+  obstacle_avoidance:
+    safety_distance: 0.5
+    max_speed: 0.5
+    algorithm: "dwa"
+
+  localization:
+    method: "odometry"
+    update_rate: 20.0
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_file: "logs/robot.log"
+  console_output: true
